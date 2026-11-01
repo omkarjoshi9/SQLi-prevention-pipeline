@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../fonts/bricolage-grotesque.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../video.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <style>
+    .rail { position: absolute; left: 20vw; width: 60vw; top: calc(31vh - 2.6vmin); height: 0.6vmin; background: var(--line2); transform-origin: left; animation: railin 0.8s var(--ease-out) 0.2s both; }
+    @keyframes railin { from { scale: 0 1; } }
+    .orbwrap { position: absolute; left: 20vw; top: calc(31vh - 2.6vmin); translate: -50% -50%; animation: trav 4.2s var(--ease-inout) 0.5s both; }
+    @keyframes trav { 0% { transform: translateX(-24vw); opacity: 0; } 5% { opacity: 1; } 30% { transform: translateX(0); } 42% { transform: translateX(0); } 70% { transform: translateX(30vw); } 94% { opacity: 1; } 100% { transform: translateX(60vw); opacity: 0; } }
+    .lit { animation: lit 0.9s var(--ease-out) both; }
+    @keyframes lit { 0% { filter: brightness(1); } 20% { filter: brightness(1.7); } 100% { filter: brightness(1); } }
+    .rds-hot { display: inline-block; animation: hot 0.6s var(--ease-out) 4.7s both; }
+    @keyframes hot { 0% { scale: 1; } 30% { scale: 1.14; filter: brightness(1.7); } 100% { scale: 1; } }
+    .logs { position: absolute; left: 9vw; top: 55vh; width: 82vw; }
+    .logs .logline { font-size: calc(var(--u) * 3.3); }
+    .nt { width: 20vmin; font-size: 10.5vmin; } .nl { font-size: calc(var(--u) * 3.2); } .orb { width: 11vmin; font-size: 6vmin; }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="stage">
+    <div class="rail"></div>
+    <div class="node" style="left:20vw; top:31vh"><div class="nt m" style="--in:pop; --t:-0.3s"><i data-icon="network"></i></div><div class="nl m" style="--in:fade; --t:-0.2s">Load balancer</div></div>
+    <div class="node" style="left:50vw; top:31vh"><div class="nt m" style="--in:pop; --t:-0.2s"><i data-icon="container"></i></div><div class="nl m" style="--in:fade; --t:-0.1s">Juice Shop on ECS</div></div>
+    <div class="node" style="left:80vw; top:31vh"><div class="nt ok m" style="--in:pop; --t:-0.1s"><i class="rds-hot" data-icon="database"></i></div><div class="nl m" style="--in:fade; --t:0s">RDS MySQL</div></div>
+    <div class="orbwrap" data-world><div class="orb m" style="--in:pop; --t:0.5s"><i data-icon="bug"></i></div></div>
+
+    <div class="logs panel m" style="--in:rise; --t:4.3s" data-sfx="paper" data-sfx-intent="paper" data-sfx-vol="0.8">
+      <div class="panel-h"><i data-icon="scroll-text"></i>RDS general log</div>
+      <div class="logline"><b>Query</b>SELECT name, price FROM Products</div>
+      <div class="logline"><b>Query</b>SELECT * FROM Users WHERE id = 7</div>
+      <div class="logline hot m" style="--in:left; --t:5.0s" data-sfx="shimmer" data-sfx-intent="highlight" data-sfx-vol="0.9"><b>Query</b><span data-type data-at="5.1" data-cps="30">' UNION SELECT * FROM <span class="hl">information_schema</span>.tables --</span></div>
+    </div>
+  </main>
+  <header class="hud">
+    <div class="slot-bottom">
+      <h1 class="hud-line m" style="--in:fade; --t:0.3s; --out:fade-out; --out-t:4.0s; --dur-out:0.3s">Past the edge, the app talks to <em>RDS</em>.</h1>
+    </div>
+  </header>
+</body>
+</html>

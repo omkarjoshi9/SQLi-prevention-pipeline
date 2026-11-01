@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../fonts/bricolage-grotesque.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../video.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <style>
+    .wrap { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 3.2vmin; text-align: center; }
+    .big { font-size: calc(var(--u) * 10.5); font-weight: 800; letter-spacing: -0.04em; line-height: 1; max-width: 16ch; }
+    .big em { font-style: normal; color: var(--safe); }
+    .chips { display: flex; gap: 1.6vmin; flex-wrap: wrap; justify-content: center; max-width: 80vw; }
+    .chips .tag { background: #241636; color: var(--fg); box-shadow: inset 0 0 0 0.3vmin var(--line2); letter-spacing: 0.04em; }
+    .tile-big { width: 17vmin; font-size: 9vmin; }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="glow pulse" style="display:none"></div>
+  <main class="stage">
+    <div class="wrap">
+      <div class="nt ok tile-big m" style="--in:pop; --t:-0.3s; --in-dur:0.6s" data-sfx="shimmer" data-sfx-intent="highlight" data-sfx-vol="0.8"><i data-icon="shield-check"></i></div>
+      <h1 class="big m" style="--in:rise; --t:0.0s; --in-dur:0.7s">SQLi <em>Detection</em> &amp; Prevention Pipeline</h1>
+      <div class="sub m" style="--in:fade; --t:0.9s; max-width:34ch; text-align:center">What the edge misses, the pipeline still catches.</div>
+      <div class="chips m" style="--in:fade; --t:1.4s" data-sfx="sting" data-sfx-intent="chime" data-sfx-vol="0.7"><span class="tag">CloudFront</span><span class="tag">WAF</span><span class="tag">RDS</span><span class="tag">CloudWatch</span><span class="tag">Lambda</span><span class="tag">SNS</span></div>
+    </div>
+  </main>
+</body>
+</html>

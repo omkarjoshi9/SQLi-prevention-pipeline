@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../fonts/bricolage-grotesque.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../video.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <style>
+    .cw { position: absolute; left: 9vw; top: 7vh; width: 82vw; }
+    .cw .logline { font-size: calc(var(--u) * 3.3); padding: 1.2vmin 2.4vmin; }
+    .sweep { position: absolute; left: 0; right: 0; height: 0.5vmin; background: var(--safe); box-shadow: 0 0 4vmin 1vmin rgb(182 255 60 / 0.5); animation: sweep 1.4s var(--ease-inout) 1.2s both; opacity: 0; }
+    @keyframes sweep { 0% { top: 14vh; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 46vh; opacity: 0; } }
+    .sub-chip { position: absolute; right: 9vw; top: 6vh; }
+    .beam { position: absolute; inset: 0; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="stage">
+    <div class="cw panel m" style="--in:fade; --t:-0.3s">
+      <div class="panel-h"><i data-icon="scroll-text"></i>CloudWatch Logs<span class="tag edge" style="margin-left:auto"><i data-icon="funnel"></i>Subscription filter</span></div>
+      <div data-sfx="tick" data-sfx-intent="counter" data-sfx-accents="5" data-sfx-vol="0.6">
+        <div class="logline m" style="--in:rise; --t:0.1s"><b>Query</b>SELECT name, price FROM Products</div>
+        <div class="logline m" style="--in:rise; --t:0.2s"><b>Query</b>SELECT * FROM Users WHERE id = 7</div>
+        <div class="logline m" style="--in:rise; --t:0.3s"><b>Query</b>SELECT * FROM Baskets WHERE id = 3</div>
+        <div class="logline hot m" style="--in:rise; --t:0.4s"><b>Query</b>' UNION SELECT * FROM <span class="hl">information_schema</span>.tables --<span class="tag bad m" style="--in:pop; --t:2.0s; margin-left:auto; font-family:var(--font)" data-sfx="shimmer" data-sfx-intent="highlight" data-sfx-vol="0.8">Flagged</span></div>
+        <div class="logline m" style="--in:rise; --t:0.5s"><b>Query</b>SELECT name FROM Products WHERE id = 12</div>
+      </div>
+    </div>
+    <div class="sweep"></div>
+    <div class="node" style="left:50vw; top:66vh"><div class="nt ok m" style="--in:pop; --t:2.4s; --in-dur:0.5s; width:15vmin; font-size:8vmin" data-sfx="pop" data-sfx-intent="appearance" data-sfx-vol="1"><i data-icon="zap"></i></div><div class="nl m" style="--in:fade; --t:2.6s; font-size:calc(var(--u)*3.2)">Lambda detector</div></div>
+  </main>
+  <header class="hud">
+    <div class="slot-bottom">
+      <h1 class="hud-line m" style="--in:fade; --t:0.5s">CloudWatch hands it to <em>Lambda</em>.</h1>
+    </div>
+  </header>
+</body>
+</html>

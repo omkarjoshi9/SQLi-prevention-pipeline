@@ -1,0 +1,4 @@
+out/*
+!out/sqli-pipeline.mp4
+!out/sqli-pipeline-compressed.mp4
+!out/thumbnail.png

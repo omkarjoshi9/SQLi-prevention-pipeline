@@ -1,0 +1,71 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "output": "out/sqli-pipeline.mp4",
+  "sound": {
+    "palette": "synth",
+    "key": "D minor",
+    "space": "room"
+  },
+  "scenes": [
+    {
+      "file": "scenes/01-hook.html",
+      "duration": 4,
+      "energy": 0.9
+    },
+    {
+      "file": "scenes/02-request.html",
+      "duration": 4.5,
+      "energy": 0.5
+    },
+    {
+      "file": "scenes/03-edge.html",
+      "duration": 7,
+      "energy": 0.8
+    },
+    {
+      "file": "scenes/04-inside.html",
+      "duration": 7,
+      "energy": 0.7
+    },
+    {
+      "file": "scenes/05-logs.html",
+      "duration": 4,
+      "energy": 0.7
+    },
+    {
+      "file": "scenes/06-score.html",
+      "duration": 8,
+      "energy": [
+        [
+          0,
+          0.5
+        ],
+        [
+          4.9,
+          0.6
+        ],
+        [
+          6.4,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "scenes/07-alert.html",
+      "duration": 7,
+      "energy": 0.8
+    },
+    {
+      "file": "scenes/08-recap.html",
+      "duration": 6,
+      "energy": 0.7
+    },
+    {
+      "file": "scenes/09-end.html",
+      "duration": 5,
+      "energy": 0.5
+    }
+  ]
+}

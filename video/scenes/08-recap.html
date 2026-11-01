@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../fonts/bricolage-grotesque.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../video.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <style>
+    .nt { width: 14vmin; font-size: 7.5vmin; } .nl { font-size: calc(var(--u) * 3); }
+    .snake { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .lit1 { animation: litn 0.7s var(--ease-out) both; }
+    @keyframes litn { 0% { filter: brightness(1); scale: 1; } 30% { filter: brightness(1.9); scale: 1.12; } 100% { filter: brightness(1); scale: 1; } }
+    .pulse { position: absolute; left: 0; top: 0; width: 3.2vmin; aspect-ratio: 1; border-radius: 50%; background: var(--safe); box-shadow: 0 0 4vmin 1vmin rgb(182 255 60 / 0.6); translate: -50% -50%; animation: snk 3.4s linear 0.5s both; offset-path: path('M 345 255 L 1575 255 L 1575 632 L 345 632'); }
+    @keyframes snk { 0% { offset-distance: 0%; opacity: 0; } 4% { opacity: 1; } 96% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="stage">
+    <svg class="snake" viewBox="0 0 1920 1080"><path class="stroke m" pathLength="1" d="M 345 255 L 1575 255 L 1575 632 L 345 632" stroke="rgb(246 241 255 / 0.2)" stroke-width="6" style="--in:draw; --t:-0.2s; --in-dur:1.2s"/></svg>
+    <div class="pulse"></div>
+    <div class="node" style="left:18vw; top:26vh"><div class="nt edge m lit1" style="--in:pop; --t:-0.4s; animation-delay:0.5s"><i data-icon="globe"></i></div><div class="nl">CloudFront</div></div>
+    <div class="node" style="left:40.7vw; top:26vh"><div class="nt bad m lit1" style="--in:pop; --t:-0.3s; animation-delay:1.0s"><i data-icon="shield"></i></div><div class="nl">WAF</div></div>
+    <div class="node" style="left:63.4vw; top:26vh"><div class="nt m lit1" style="--in:pop; --t:-0.2s; animation-delay:1.5s"><i data-icon="network"></i></div><div class="nl">ALB</div></div>
+    <div class="node" style="left:82vw; top:26vh"><div class="nt m lit1" style="--in:pop; --t:-0.1s; animation-delay:1.9s"><i data-icon="container"></i></div><div class="nl">ECS</div></div>
+    <div class="node" style="left:82vw; top:61vh"><div class="nt ok m lit1" style="--in:pop; --t:0s; animation-delay:2.3s"><i data-icon="database"></i></div><div class="nl">RDS</div></div>
+    <div class="node" style="left:63.4vw; top:61vh"><div class="nt m lit1" style="--in:pop; --t:0.05s; animation-delay:2.7s"><i data-icon="scroll-text"></i></div><div class="nl">CloudWatch</div></div>
+    <div class="node" style="left:40.7vw; top:61vh"><div class="nt ok m lit1" style="--in:pop; --t:0.1s; animation-delay:3.1s"><i data-icon="zap"></i></div><div class="nl">Lambda</div></div>
+    <div class="node" style="left:18vw; top:61vh"><div class="nt edge m lit1" style="--in:pop; --t:0.15s; animation-delay:3.5s" data-sfx="success" data-sfx-intent="success" data-sfx-vol="0.8"><i data-icon="bell-ring"></i></div><div class="nl">SNS</div></div>
+  </main>
+  <header class="hud">
+    <div class="slot-bottom">
+      <h1 class="hud-line m" style="--in:fade; --t:0.5s">Edge filtering. <em>Query-level</em> detection.</h1>
+    </div>
+  </header>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../fonts/bricolage-grotesque.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../video.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <style>
+    .left { position: absolute; left: 7vw; top: 10vh; display: grid; justify-items: center; gap: 2vmin; }
+    .vline { width: 0.6vmin; height: 12vh; background: var(--line2); border-radius: 1vmin; }
+    .mail { position: absolute; left: 30vw; top: 7vh; width: 63vw; }
+    .mail .subj { display: flex; align-items: center; gap: 1.6vmin; font-size: calc(var(--u) * 3.6); font-weight: 700; padding-bottom: 1.8vmin; margin-bottom: 1.8vmin; border-bottom: 1px solid var(--line2); }
+    .mail .subj i { color: var(--threat-ink); font-size: 4.4vmin; }
+    .kv { display: flex; gap: 2vmin; padding: 0.9vmin 0; font-size: calc(var(--u) * 3); }
+    .kv span:first-child { color: var(--muted); width: 17vmin; flex: none; }
+    .kv .v { color: var(--fg); font-weight: 600; }
+    .kv .mono { font-size: calc(var(--u) * 2.9); }
+    .waf { position: absolute; left: 30vw; top: 64vh; display: flex; align-items: center; gap: 3vmin; padding: 2vmin 3.2vmin; }
+    .waf i.big { font-size: 7vmin; color: var(--threat-ink); }
+    .waf .t { font-size: calc(var(--u) * 3.1); font-weight: 600; }
+    .waf .t small { display: block; font-size: calc(var(--u) * 2.7); color: var(--muted); font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="stage">
+    <div class="left">
+      <div class="nt ok m" style="--in:pop; --t:-0.2s; width:15vmin; font-size:8vmin"><i data-icon="zap"></i></div>
+      <div class="vline m" style="--in:grow-y; --t:0.3s; transform-origin:top"></div>
+      <div class="nt edge m" style="--in:pop; --t:0.7s; width:15vmin; font-size:8vmin" data-sfx="sting" data-sfx-intent="chime" data-sfx-vol="0.9"><i data-icon="bell-ring"></i></div>
+      <div class="nl m" style="--in:fade; --t:0.8s; font-size:calc(var(--u)*3)">SNS topic</div>
+    </div>
+    <div class="mail window m" style="--in:right; --t:-0.3s; --in-dur:0.7s" data-sfx="blip" data-sfx-intent="notification" data-sfx-vol="0.8">
+      <div class="bar"></div>
+      <div style="padding:2.6vmin 3vmin">
+        <div class="subj"><i data-icon="siren"></i>[ALERT] SQL Injection Attempt Detected</div>
+        <div class="kv m" style="--in:fade; --t:1.8s"><span>Final score</span><span class="v mono">5.73</span></div>
+        <div class="kv m" style="--in:fade; --t:2.3s"><span>Rule</span><span class="v">UNION keyword · SQL comment · INFORMATION_SCHEMA</span></div>
+        <div class="kv m" style="--in:fade; --t:2.8s"><span>Query</span><span class="v mono" style="color:var(--threat-ink)">' UNION SELECT * FROM information_schema.tables --</span></div>
+      </div>
+    </div>
+    <div class="waf panel m" style="--in:rise; --t:4.6s" data-sfx="success" data-sfx-intent="success" data-sfx-vol="0.8"><i class="big" data-icon="shield-check" style="color:var(--safe)"></i><div class="t">Optional: block the source IP<small>Lambda updates the WAF IP set</small></div></div>
+  </main>
+  <header class="hud">
+    <div class="slot-bottom">
+      <h1 class="hud-line m" style="--in:fade; --t:0.5s">The alert carries <em>the why</em>.</h1>
+    </div>
+  </header>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* Project components: tiles, tokens, chips, ghost texture. Shared by every scene. */
+:root {
+  --threat: #ff3b5c;
+  --threat-ink: #ff6b86;
+  --safe: #b6ff3c;
+  --edge: #7c5cff;
+  --edge-ink: #a99aff;
+  --card: #1d1229;
+  --line2: rgb(246 241 255 / 0.14);
+}
+.mono { font-family: var(--mono); }
+.hud-line { font-size: calc(var(--u) * 5.6); font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; margin: 0; max-width: 30ch; text-wrap: balance; }
+.hud-line em { font-style: normal; color: var(--safe); }
+.hud-line em.t { color: var(--threat-ink); }
+.slot-bottom { position: absolute; left: 5vw; right: 5vw; bottom: 7vh; display: grid; justify-items: center; }
+.slot-bottom > * { grid-area: 1 / 1; text-align: center; }
+
+/* Ghost SQL texture behind everything. */
+.ghost { position: absolute; inset: 0; overflow: hidden; opacity: 0.07; font-family: var(--mono); font-size: calc(var(--u) * 2.6); line-height: 1.7; color: var(--edge-ink); white-space: pre; pointer-events: none; }
+.ghost > div { position: absolute; top: -10%; animation: ghost-up var(--scene-dur, 10s) linear both; }
+@keyframes ghost-up { from { translate: 0 6vh; } to { translate: 0 -10vh; } }
+
+/* Token: the payload as a glowing pill. */
+.token { display: inline-flex; align-items: center; gap: 1.2vmin; font-family: var(--mono); font-weight: 600; font-size: calc(var(--u) * 3.3); color: #fff; background: linear-gradient(135deg, #d91a45, #9a1259); padding: 1.6vmin 2.6vmin; border-radius: 99px; box-shadow: 0 0 5vmin rgb(255 59 92 / 0.55), 0 0 1.2vmin rgb(255 59 92 / 0.8); white-space: nowrap; }
+.token.sneaky { background: linear-gradient(135deg, #b7173c, #6c1a8a); font-size: calc(var(--u) * 2.9); }
+.orb { width: 9vmin; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: 5vmin; color: #fff; background: radial-gradient(circle at 35% 30%, #ff8aa0, #ff3b5c 55%, #a3123a); box-shadow: 0 0 6vmin rgb(255 59 92 / 0.7); }
+.orb.tiny { width: 6.5vmin; font-size: 3.6vmin; }
+
+/* Service tile + label. Colour encodes role, never the vendor's brand. */
+.node { position: absolute; display: grid; justify-items: center; gap: 1.6vmin; translate: -50% -50%; }
+.nt { width: 15vmin; aspect-ratio: 1; border-radius: 3.4vmin; display: grid; place-items: center; font-size: 8vmin; color: var(--fg); background: linear-gradient(150deg, #2a1a3d, #1a1026); box-shadow: inset 0 0 0 0.3vmin var(--line2), 0 2vmin 5vmin rgb(0 0 0 / 0.4); }
+.nt.edge { color: var(--edge-ink); box-shadow: inset 0 0 0 0.4vmin var(--edge), 0 0 4vmin rgb(124 92 255 / 0.35); }
+.nt.ok { color: var(--safe); box-shadow: inset 0 0 0 0.4vmin var(--safe), 0 0 4vmin rgb(182 255 60 / 0.3); }
+.nt.bad { color: var(--threat-ink); box-shadow: inset 0 0 0 0.4vmin var(--threat), 0 0 4vmin rgb(255 59 92 / 0.35); }
+.nl { font-size: calc(var(--u) * 2.8); font-weight: 600; color: var(--fg); text-align: center; white-space: nowrap; }
+
+/* Chips. */
+.tag { display: inline-flex; align-items: center; gap: 1vmin; font-size: calc(var(--u) * 2.8); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 1vmin 2vmin; border-radius: 1.2vmin; }
+.tag.bad { background: #d91a45; color: #fff; }
+.tag.good { background: var(--safe); color: #10170a; }
+.tag.warn { background: #ffb020; color: #1c1300; }
+.tag.edge { background: #5b3fe0; color: #fff; }
+
+/* Query / log lines. */
+.logline { font-family: var(--mono); font-size: calc(var(--u) * 2.9); color: var(--muted); display: flex; gap: 2vmin; align-items: baseline; padding: 1.2vmin 2.2vmin; border-radius: 1vmin; white-space: nowrap; }
+.logline b { color: var(--edge-ink); font-weight: 600; }
+.logline.hot { color: #fff; background: rgb(255 59 92 / 0.18); box-shadow: inset 0 0 0 0.3vmin var(--threat); }
+.logline.hot b { color: var(--threat-ink); }
+.hl { color: var(--threat-ink); font-weight: 700; }
+
+.panel { background: var(--card); border-radius: 2.4vmin; box-shadow: 0 3vmin 8vmin rgb(0 0 0 / 0.45), inset 0 0 0 0.3vmin var(--line2); padding: 2.4vmin; }
+.panel-h { display: flex; align-items: center; gap: 1.4vmin; font-size: calc(var(--u) * 2.8); font-weight: 600; color: var(--muted); padding-bottom: 1.6vmin; margin-bottom: 1.2vmin; border-bottom: 1px solid var(--line2); }
+.panel-h i { font-size: 3.6vmin; color: var(--edge-ink); }

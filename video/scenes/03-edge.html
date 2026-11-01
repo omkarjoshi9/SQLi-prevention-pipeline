@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../fonts/bricolage-grotesque.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../video.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <style>
+    .rail { position: absolute; left: 0; right: 0; top: 42vh; height: 0.5vmin; background: linear-gradient(90deg, transparent, var(--line2) 10%, var(--line2) 90%, transparent); }
+    .shield-hit { animation: shpulse 0.5s var(--ease-out) 2.35s both; }
+    @keyframes shpulse { 0% { scale: 1; } 25% { scale: 1.12; filter: brightness(1.8); } 100% { scale: 1; } }
+    .shield-dim { animation: shdim 0.7s steps(1) 4.55s both; }
+    @keyframes shdim { 0% { opacity: 1; } 15% { opacity: 0.35; } 35% { opacity: 1; } 55% { opacity: 0.35; } 100% { opacity: 1; } }
+    /* token 1: arrives, hits the WAF, dies */
+    .t1 { position: absolute; top: 42vh; left: 0; translate: 0 -50%; animation: t1 1.45s var(--ease-in) 0.7s both; }
+    @keyframes t1 { from { transform: translateX(-30vw); } to { transform: translateX(26vw); } }
+    .t1w { animation: t1die 0.12s var(--ease-out) 2.15s both; }
+    @keyframes t1die { to { opacity: 0; scale: 0.6; } }
+    .shard { position: absolute; left: 51vw; top: 42vh; width: 2.2vmin; height: 0.9vmin; background: #ff6b86; border-radius: 0.3vmin; opacity: 0; animation: shard 0.9s var(--ease-out) 2.2s both; }
+    @keyframes shard { 0% { opacity: 1; transform: translate(0,0) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); } }
+    /* token 2: slips through */
+    .t2 { position: absolute; top: 42vh; left: 0; translate: 0 -50%; animation: t2 2.1s var(--ease-inout) 4.0s both; }
+    @keyframes t2 { from { transform: translateX(-52vw); } to { transform: translateX(98vw); } }
+    .stub { position: absolute; left: 78vw; top: 42vh; translate: 0 -50%; display: flex; align-items: center; gap: 2vmin; color: var(--muted); font-size: calc(var(--u) * 2.8); }
+    .stub i { font-size: 5vmin; }
+    .chip-slot { position: absolute; left: 51vw; top: 60vh; translate: -50% 0; }
+    .nl { font-size: calc(var(--u) * 3.2); }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="stage">
+    <div class="rail"></div>
+    <div class="node" style="left:20vw; top:42vh"><div class="nt edge m" style="--in:pop; --t:-0.5s; width:21vmin; font-size:11vmin"><i data-icon="globe"></i></div><div class="nl m" style="--in:fade; --t:-0.3s">CloudFront</div></div>
+    <div class="node" style="left:51vw; top:42vh"><div class="shield-dim"><div class="shield-hit"><div class="nt bad m" style="--in:pop; --t:-0.4s; width:27vmin; font-size:14vmin"><i data-icon="shield"></i></div></div></div><div class="nl m" style="--in:fade; --t:-0.2s">AWS WAF</div></div>
+
+    <div class="t1" data-world><div class="t1w"><span class="token" data-sfx="whoosh" data-sfx-intent="transition" data-sfx-vol="0.8">' OR 1=1 --</span></div></div>
+    <div class="shard" style="--dx:-9vw; --dy:-12vh; --r:-200deg"></div><div class="shard" style="--dx:-12vw; --dy:6vh; --r:160deg; left:50vw"></div><div class="shard" style="--dx:-5vw; --dy:-16vh; --r:90deg"></div><div class="shard" style="--dx:-14vw; --dy:-2vh; --r:-120deg; left:50.5vw"></div><div class="shard" style="--dx:-7vw; --dy:14vh; --r:220deg"></div><div class="shard" style="--dx:-3vw; --dy:-9vh; --r:-70deg; left:51.5vw"></div>
+
+    <div class="t2" data-world><span class="token sneaky" data-sfx="whoosh" data-sfx-intent="camera" data-sfx-vol="0.6">' UNION SELECT * FROM information_schema.tables --</span></div>
+
+    <div class="chip-slot"><span class="tag bad m" style="--in:slam; --t:2.4s; --out:fade-out; --out-t:3.4s; --dur-out:0.3s" data-sfx="stamp" data-sfx-intent="stamp" data-sfx-vol="1.2"><i data-icon="ban"></i>Blocked</span></div>
+    <div class="chip-slot"><span class="tag warn m" style="--in:pop; --t:5.2s; --in-dur:0.45s" data-sfx="warning" data-sfx-intent="warning" data-sfx-vol="0.9"><i data-icon="triangle-alert"></i>Passed</span></div>
+  </main>
+  <header class="hud">
+    <div class="slot-bottom">
+      <h1 class="hud-line m" style="--in:fade; --t:0.2s; --out:fade-out; --out-t:3.5s; --dur-out:0.4s">The edge blocks what it <em>recognizes</em>.</h1>
+      <h1 class="hud-line m" style="--in:rise; --t:4.1s">Some still get <em class="t">through</em>.</h1>
+    </div>
+  </header>
+</body>
+</html>
